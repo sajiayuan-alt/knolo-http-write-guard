@@ -8,6 +8,7 @@ import {join, dirname, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {decide} from './evidence.mjs'
+import {snapshotInput} from './input-data.mjs'
 const here=dirname(fileURLToPath(import.meta.url))
 const cli=join(here,'node_modules/@knolo/cli/bin/knolo.mjs')
 const pin={byteSha256:'8815c8a31f036aa23df06497de5b684d906e0cd63f440f0aff416c2aa95356b2',stateRoot:'sha256-c2f4c4f9fee730410c03b7c8310bf48ce51b8cb557023f719799d6e44c58da6c'}
@@ -31,6 +32,7 @@ function selected(input){
 }
 export function guard(input,proofDir=join(here,'proof')){
   try{
+    input=snapshotInput(input)
     const image=join(proofDir,'skills.v5')
     if(hash(readFileSync(image))!==pin.byteSha256)throw Error('image pin mismatch')
     const references=[]

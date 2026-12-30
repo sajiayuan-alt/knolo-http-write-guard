@@ -2,7 +2,12 @@
 // Authentication / authority of the observation remains the caller's duty.
 import {createHash} from 'node:crypto'
 import {assess} from './policy.mjs'
-export const digest = data => createHash('sha256').update(data).digest('hex')
+import {plainRecord,snapshotInput} from './input-data.mjs'
+/** Public text helper: callers own canonical UTF-8 byte representation. */
+export const digest = data => {
+ if(typeof data!=='string')throw new TypeError('digest requires a primitive UTF-8 string')
+ return createHash('sha256').update(data,'utf8').digest('hex')
+}
 const hold = reason => ({decision:'HOLD',reason})
 const methods = new Set(['GET','HEAD','OPTIONS','POST','PATCH','PUT','DELETE'])
 const str = x => typeof x==='string' && x.length>0 && x.length<=8192
@@ -20,9 +25,14 @@ const same = (a,b) => validOp(a) && validOp(b) && opKeys.every(k=>a[k]===b[k])
  * in a canonical non-secret scope label/digest. No implicit scope; do not hash raw credentials.
  */
 export function describe(input) {
+ input=plainRecord(input)
  if(!keysOnly(input,['id','target','method','body','key','tag','scopeDigest']))
    throw new TypeError('unknown descriptor field')
  const {id,target,method,body='',key=null,tag=null,scopeDigest}=input
+ // Primitive strings only; reject object payloads before crypto, including
+ // proxies, accessors, binary-object subclasses and revoked proxies.
+ if(typeof body!=='string'||(key!==null&&typeof key!=='string'))
+   throw new TypeError('body and key require primitive UTF-8 strings (key may be null)')
  const operation={id,target,method,bodyHash:digest(body),keyHash:key===null?null:digest(key),tag,scopeDigest}
  if(!validOp(operation))throw new TypeError('invalid or missing explicit operation scope')
  return operation
@@ -40,6 +50,9 @@ export function parseRetryAfter(value,now) {
 }
 /** Compare candidate, original and trusted observations, never naked user booleans. */
 export function decide(input={}) {
+ try{return decideData(snapshotInput(input))}catch{return hold('invalid or non-data input')}
+}
+function decideData(input={}) {
  if (!keysOnly(input,['original','candidate','observation','contract','budget'])) return hold('unknown input field')
  const {original,candidate,observation,contract,budget}=input
  if (!same(original,candidate)) return hold('operation fields differ')

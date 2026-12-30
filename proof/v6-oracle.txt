@@ -1,0 +1,20 @@
+ORACLE {"checked":62720,"mismatches":0,"expectedCounts":{"RETRY":1836,"HOLD":52056,"REFRESH":5376,"WAIT":180,"DONE":896,"RECONCILE":2376},"actualCounts":{"RETRY":1836,"HOLD":52056,"REFRESH":5376,"WAIT":180,"DONE":896,"RECONCILE":2376},"examples":[]}
+MUTANT {"label":"unprotected-mutation-loses-gate","s":{"method":"POST","outcome":"unknown","status":null,"protection":"none","budget":"open","delay":"missing","authority":true},"expected":"RECONCILE","actual":"RETRY"}
+MUTANT {"label":"weak-tag-accepted","s":{"method":"PUT","outcome":"unknown","status":null,"protection":"weak-tag","budget":"open","delay":"missing","authority":true},"expected":"RECONCILE","actual":"RETRY"}
+MUTANT {"label":"retry-at-deadline-allowed","s":{"method":"GET","outcome":"unknown","status":429,"protection":"none","budget":"exact-delay-boundary","delay":"one","authority":true},"expected":"HOLD","actual":"WAIT"}
+MUTANT {"label":"retry-at-key-expiry-allowed","s":{"method":"POST","outcome":"unknown","status":429,"protection":"expires-at-delay","budget":"open","delay":"one","authority":true},"expected":"HOLD","actual":"WAIT"}
+MUTANT {"label":"non-authoritative-confirmation","s":{"method":"GET","outcome":"confirmed","status":200,"protection":"none","budget":"open","delay":"missing","authority":false},"expected":"HOLD","actual":"DONE"}
+✔ independent finite scenario matrix checks decisions, including negative categories (3055.011679ms)
+✔ independent model detects mutant: unprotected-mutation-loses-gate (1152.144868ms)
+✔ independent model detects mutant: weak-tag-accepted (1789.906117ms)
+✔ independent model detects mutant: retry-at-deadline-allowed (62.068705ms)
+✔ independent model detects mutant: retry-at-key-expiry-allowed (1660.635674ms)
+✔ independent model detects mutant: non-authoritative-confirmation (132.268721ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8112.34075

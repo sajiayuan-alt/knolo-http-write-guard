@@ -1,0 +1,51 @@
+{
+  "sdk": "@modelcontextprotocol/client@2.6.0",
+  "separateMcpClients": 2,
+  "readOnlyKnolo": true,
+  "liveRules": [
+    {
+      "agent": "sender-agent",
+      "label": "ambiguity",
+      "object": "sha256-dafb2e378651034248f30cf43530197ced5d8a43f3b5562ea03737c9e17ff4d9",
+      "receiptId": "qr_b268f48e7a744c9fa4d5ff27"
+    },
+    {
+      "agent": "receiver-agent",
+      "label": "handoff",
+      "object": "sha256-d742eedbb2c25583b2ac564df8de9711accce4c1c6f5f32ce0a50b6cc2f3c8ae",
+      "receiptId": "qr_1410915dd99e48dbb0d85991"
+    }
+  ],
+  "naiveTicketWrites": 2,
+  "guarded": {
+    "writes": 1,
+    "decision": "DONE",
+    "knowledgeVerified": true,
+    "receiverMutationAuthorized": false,
+    "wrongRecipientRejected": true,
+    "forgedObservationRejected": true,
+    "foreignAuthorityRejected": true,
+    "crossOperationRejected": true,
+    "candidateSwapRejected": true,
+    "scopeSwapRejected": true,
+    "expiredHandoffRejected": true,
+    "singleConsumerRace": true,
+    "duplicateHandoffRejected": true,
+    "wrongValidReceiptRejected": true,
+    "ruleReferences": [
+      {
+        "rule": "ambiguity",
+        "objectId": "sha256-dafb2e378651034248f30cf43530197ced5d8a43f3b5562ea03737c9e17ff4d9",
+        "receiptId": "qr_b268f48e7a744c9fa4d5ff27",
+        "bundleSha256": "sha256-7991fd6c63478e1da9a219ccb5487762dccf1ce307e527417df124387e1fa8f4"
+      },
+      {
+        "rule": "handoff",
+        "objectId": "sha256-d742eedbb2c25583b2ac564df8de9711accce4c1c6f5f32ce0a50b6cc2f3c8ae",
+        "receiptId": "qr_1410915dd99e48dbb0d85991",
+        "bundleSha256": "sha256-13ac0ef453ecf67678025e051cd296da69816fd56aba874ad70b835d3395dc02"
+      }
+    ]
+  },
+  "limitation": "Synthetic loopback, ephemeral shared local authority; no distributed or production exactly-once guarantee."
+}

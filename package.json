@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "Conservative knowledge pack for retrying uncertain HTTP operations",
   "scripts": {
-    "test": "node --test policy.test.mjs evidence.test.mjs http-local.test.mjs guard.test.mjs",
+    "test": "node --test policy.test.mjs evidence.test.mjs http-local.test.mjs guard.test.mjs input-data.test.mjs oracle.test.mjs",
     "demo": "node replay.mjs",
     "guard": "node guard.mjs",
-    "handoff": "node host-demo.mjs"
+    "handoff": "node host-demo.mjs",
+    "oracle": "node --test oracle.test.mjs",
+    "recovery": "node process-recovery.mjs"
   },
   "keywords": [],
   "author": "",

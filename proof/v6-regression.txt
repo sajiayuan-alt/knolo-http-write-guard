@@ -1,0 +1,95 @@
+
+> knolo-http-write-guard@1.0.0 test
+> node --test policy.test.mjs evidence.test.mjs http-local.test.mjs guard.test.mjs input-data.test.mjs oracle.test.mjs
+
+✔ exact retry (2.044863ms)
+✔ wrong operation id (0.263514ms)
+✔ wrong target (0.152949ms)
+✔ wrong body digest (0.187901ms)
+✔ wrong key digest (0.17366ms)
+✔ wrong method (0.133851ms)
+✔ wrong observation id (0.181102ms)
+✔ wrong contract id (0.174321ms)
+✔ stale observation (0.261952ms)
+✔ future observation (5.528661ms)
+✔ untrusted confirmation (0.238607ms)
+✔ contradictory confirmation (0.105988ms)
+✔ valid confirmation (0.101922ms)
+✔ untrusted not applied (0.149674ms)
+✔ expired contract (0.123676ms)
+✔ relative throttle wait (0.297045ms)
+✔ deadline kills throttle (0.226409ms)
+✔ bad throttle (0.415061ms)
+✔ stopped budget (0.128753ms)
+✔ strict Retry-After parsing (0.930594ms)
+✔ relative retry delay is anchored to observed response, not each reevaluation (0.347421ms)
+✔ malformed input holds instead of throwing (0.141772ms)
+✔ budget fields cannot overwrite identity or observation outcome (0.148933ms)
+✔ tenant or other unrecognized operation extensions fail closed (0.544736ms)
+✔ different declared tenant/principal/semantic scope holds (0.550976ms)
+✔ lost original response alone does not confirm an operation (0.151427ms)
+✔ unrecognized semantic fields outside the descriptor fail closed (0.385367ms)
+✔ host obtains bound verified rule references but no authorization (1132.787828ms)
+✔ substituting a different correctly verified receipt cannot satisfy the intended rule (14.309946ms)
+✔ altering a receipt query fails closed (4.602654ms)
+✔ altering a returned object fails closed (8.531088ms)
+✔ one altered image byte fails closed (1.958533ms)
+✔ throttled unknown mutation adds timing guide, but cannot authorize resend (2237.772634ms)
+✔ actual response loss: naive replay creates two writes; guarded reconciliation creates only one (2675.733002ms)
+✔ actual conditional write: after lost response and concurrent write the stale If-Match is rejected (2202.188906ms)
+✔ data snapshot preserves a valid repeated reference; JSON fixture remains a decision (1.39559ms)
+✔ proxy and revoked proxy are held without any trap invocation (0.44769ms)
+✔ accessor does not run at top level, or under operation/observation/contract/budget (0.362794ms)
+✔ guard rejects getter before choosing rule receipts (0.386479ms)
+✔ descriptor raw accessor and revoked proxy do not execute (0.683104ms)
+✔ cyclic, exotic, hidden or symbol fields and excessively deep data fail closed (0.47419ms)
+✔ operation-specific observations and contracts require exact inclusive freshness boundary (0.478857ms)
+✔ describe rejects nested body and key Proxy, revoked Proxy or object getter before crypto access (2.125294ms)
+✔ public descriptor preserves supported text encoding; raw binary and coercions are rejected (0.733339ms)
+ORACLE {"checked":62720,"mismatches":0,"expectedCounts":{"RETRY":1836,"HOLD":52056,"REFRESH":5376,"WAIT":180,"DONE":896,"RECONCILE":2376},"actualCounts":{"RETRY":1836,"HOLD":52056,"REFRESH":5376,"WAIT":180,"DONE":896,"RECONCILE":2376},"examples":[]}
+MUTANT {"label":"unprotected-mutation-loses-gate","s":{"method":"POST","outcome":"unknown","status":null,"protection":"none","budget":"open","delay":"missing","authority":true},"expected":"RECONCILE","actual":"RETRY"}
+MUTANT {"label":"weak-tag-accepted","s":{"method":"PUT","outcome":"unknown","status":null,"protection":"weak-tag","budget":"open","delay":"missing","authority":true},"expected":"RECONCILE","actual":"RETRY"}
+MUTANT {"label":"retry-at-deadline-allowed","s":{"method":"GET","outcome":"unknown","status":429,"protection":"none","budget":"exact-delay-boundary","delay":"one","authority":true},"expected":"HOLD","actual":"WAIT"}
+MUTANT {"label":"retry-at-key-expiry-allowed","s":{"method":"POST","outcome":"unknown","status":429,"protection":"expires-at-delay","budget":"open","delay":"one","authority":true},"expected":"HOLD","actual":"WAIT"}
+MUTANT {"label":"non-authoritative-confirmation","s":{"method":"GET","outcome":"confirmed","status":200,"protection":"none","budget":"open","delay":"missing","authority":false},"expected":"HOLD","actual":"DONE"}
+✔ independent finite scenario matrix checks decisions, including negative categories (3055.011679ms)
+✔ independent model detects mutant: unprotected-mutation-loses-gate (1152.144868ms)
+✔ independent model detects mutant: weak-tag-accepted (1789.906117ms)
+✔ independent model detects mutant: retry-at-deadline-allowed (62.068705ms)
+✔ independent model detects mutant: retry-at-key-expiry-allowed (1660.635674ms)
+✔ independent model detects mutant: non-authoritative-confirmation (132.268721ms)
+✔ timeout ambiguous POST (1.544213ms)
+✔ authoritative confirmation (0.103836ms)
+✔ contradictory confirmation (0.159269ms)
+✔ unsafe POST with new key (0.082263ms)
+✔ expired key (0.1331ms)
+✔ identical protected POST (0.076735ms)
+✔ conditional PUT (0.082093ms)
+✔ stale PUT (0.124186ms)
+✔ weak tag (0.312578ms)
+✔ wildcard cannot protect version (0.284386ms)
+✔ unsupported conditional (0.101031ms)
+✔ changed request body (0.045668ms)
+✔ changed target (0.035713ms)
+✔ 412 precondition failure (0.021522ms)
+✔ 428 precondition needed (0.024867ms)
+✔ 429 does not prove mutation failure (0.030395ms)
+✔ 429 read waiting (0.029754ms)
+✔ 503 read delay passed (0.02007ms)
+✔ delay past deadline (0.01997ms)
+✔ missing Retry-After (0.057957ms)
+✔ dedup expires during delay (0.04012ms)
+✔ protected mutation waiting (0.025808ms)
+✔ budget exhausted (0.025298ms)
+✔ missing time (0.018568ms)
+✔ unrecognized method (0.017556ms)
+✔ unknown status (0.017506ms)
+✔ cross-product: unprotected mutations never retry (0.326569ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8112.34075

@@ -48,9 +48,29 @@ not the truth of an external operation.
 
 [See full experiment, negative cases and precise trust model](HANDOFF-DEMO.md).
 
+## V6: prove the boundary, not merely the happy path
+
+- **Actual process loss:** `npm run recovery` compares separate sender and
+  receiver processes against a synthetic loopback service. Blind repeat
+  commits **2** tickets; a verified matching readback commits **1**. A 404
+  before a delayed commit returns HOLD, not permission to repeat; a later
+  matching 200 returns DONE. A same-ID different body also HOLDs.
+- **Independent decision model:** `npm run oracle` checks 62,720 finite
+  synthetic states and five real disposable source mutants. It verifies
+  equality at deadline and key expiry, weak ETag and authority boundaries.
+- **Data boundary:** the `guard` / `decide` record boundary refuses accessors
+  and proxies without invoking getters or traps; `describe` and the public
+  `digest` text helper reject object body/key values before crypto. A verified
+  rule still does not authenticate
+  business evidence or authorize execution.
+
+[See V6 evidence, limits and reproduction details](V6-REVIEW.md).
+Existing image and pin are unchanged. The added Actions matrix is a candidate
+workflow; local tests are reported separately from actual CI.
+
 ## More ways to use and verify the pack
 
-- `npm test` — 62 tests, including a 96-case cross-product, wire-level
+- `npm test` — 77 tests, including a 96-case cross-product and independent finite model, wire-level
   lost-response/conditional races, evidence-binding failures, and receipt
   substitution and tamper checks.
 - `npm run demo` — rebuild twice, reproduce the same pinned V5 bytes, verify
@@ -74,7 +94,7 @@ evaluator's scope.
 
 ## Explicit operation identity and scope
 
-The descriptor produced by `describe()` requires a `scopeDigest` of a
+`describe()` accepts **primitive UTF-8 strings** as `body` and `key` (absent body defaults to an empty string; absent or null key means no key). The public `digest()` text helper also requires a primitive string. Binary objects and object coercion are deliberately rejected before crypto. Hosts using arbitrary binary requests must supply externally computed SHA-256 descriptors over the exact bytes and their trusted scope, rather than coerce bytes into text. The descriptor produced by `describe()` requires a `scopeDigest` of a
 caller-normalized, non-secret scope label covering tenant/account, authorized
 principal and every additional request-semantic header or custom field.
 Include all behavior-changing URL components in target through a safe canonical

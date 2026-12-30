@@ -1,0 +1,37 @@
+
+> knolo-http-write-guard@1.0.0 demo
+> node replay.mjs
+
+{
+  "byteIdenticalRebuild": true,
+  "wrongImageRejected": true,
+  "modifiedPinRejected": true,
+  "pin": "8815c8a31f036aa23df06497de5b684d906e0cd63f440f0aff416c2aa95356b2",
+  "stateRoot": "sha256-c2f4c4f9fee730410c03b7c8310bf48ce51b8cb557023f719799d6e44c58da6c",
+  "queries": [
+    {
+      "query": "deduplication contract original key",
+      "heading": "Duplicate-write guard",
+      "receipt": "qr_b0d1972a5e684cc5b5498268",
+      "verified": true
+    },
+    {
+      "query": "strong validator conditional writes",
+      "heading": "Lost-update guard",
+      "receipt": "qr_9daf42b0cfc8445ab9bd5aa6",
+      "verified": true
+    },
+    {
+      "query": "Retry-After deadline throttle",
+      "heading": "Throttle guard",
+      "receipt": "qr_121f11fa197f478e86ab7490",
+      "verified": true
+    },
+    {
+      "query": "decision vocabulary receipt handoff",
+      "heading": "Handoff record",
+      "receipt": "qr_461758c8c9d34527ad791fd2",
+      "verified": true
+    }
+  ]
+}
