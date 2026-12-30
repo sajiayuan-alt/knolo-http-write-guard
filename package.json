@@ -1,0 +1,22 @@
+{
+  "name": "knolo-http-write-guard",
+  "version": "1.0.0",
+  "description": "Conservative knowledge pack for retrying uncertain HTTP operations",
+  "scripts": {
+    "test": "node --test policy.test.mjs evidence.test.mjs http-local.test.mjs guard.test.mjs",
+    "demo": "node replay.mjs",
+    "guard": "node guard.mjs",
+    "handoff": "node host-demo.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4",
+    "@modelcontextprotocol/client": "2.6.0"
+  },
+  "private": true
+}
