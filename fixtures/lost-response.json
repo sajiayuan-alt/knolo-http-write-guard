@@ -1,0 +1,39 @@
+{
+  "original": {
+    "id": "fictional-order-17",
+    "target": "https://example.invalid/orders",
+    "method": "POST",
+    "bodyHash": "aa80e1e6628ce09685e6aa8a07bb368e8554f2e623daedac2e1f159953070de4",
+    "keyHash": null,
+    "tag": null,
+    "scopeDigest": "d05fcb2815e8bbdea2d974de3ad1f01ea25f3e7d9ad195ef72b8f6d65e885d49"
+  },
+  "candidate": {
+    "id": "fictional-order-17",
+    "target": "https://example.invalid/orders",
+    "method": "POST",
+    "bodyHash": "aa80e1e6628ce09685e6aa8a07bb368e8554f2e623daedac2e1f159953070de4",
+    "keyHash": null,
+    "tag": null,
+    "scopeDigest": "d05fcb2815e8bbdea2d974de3ad1f01ea25f3e7d9ad195ef72b8f6d65e885d49"
+  },
+  "observation": {
+    "operation": {
+      "id": "fictional-order-17",
+      "target": "https://example.invalid/orders",
+      "method": "POST",
+      "bodyHash": "aa80e1e6628ce09685e6aa8a07bb368e8554f2e623daedac2e1f159953070de4",
+      "keyHash": null,
+      "tag": null,
+      "scopeDigest": "d05fcb2815e8bbdea2d974de3ad1f01ea25f3e7d9ad195ef72b8f6d65e885d49"
+    },
+    "at": 1000,
+    "status": null,
+    "outcome": "unknown"
+  },
+  "budget": {
+    "now": 1000,
+    "deadline": 5000,
+    "remaining": 1
+  }
+}

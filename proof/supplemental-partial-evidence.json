@@ -1,0 +1,17 @@
+{
+  "test": "Retain valid ambiguity receipt, remove required handoff receipt from a temporary proof copy, run existing V5 guard",
+  "validAmbiguityReceiptRetained": true,
+  "requiredHandoffReceiptMissing": true,
+  "decision": "HOLD",
+  "reason": "Required pinned knowledge verification failed",
+  "rules": [],
+  "knowledgeVerified": false,
+  "remoteOutcomeVerified": false,
+  "executionAuthorized": false,
+  "scope": "Supplemental local check; no original V5 file changed",
+  "reproduction": {
+    "workingDirectory": "repository root, after npm ci",
+    "command": "node --input-type=module - <<'JS'\nimport {guard} from './guard.mjs'\nimport {readFileSync,cpSync,rmSync,mkdtempSync} from 'node:fs'\nimport {tmpdir} from 'node:os'\nimport {join} from 'node:path'\nimport assert from 'node:assert/strict'\nconst dir=mkdtempSync(join(tmpdir(),'partial-evidence-'))\ntry {\n  cpSync('./proof',dir,{recursive:true})\n  rmSync(join(dir,'handoff.receipt.json'))\n  const input=JSON.parse(readFileSync('./fixtures/lost-response.json'))\n  const result=guard(input,dir)\n  assert.equal(result.decision,'HOLD')\n  assert.equal(result.knowledgeVerified,false)\n  assert.equal(result.executionAuthorized,false)\n  console.log(JSON.stringify(result,null,2))\n} finally { rmSync(dir,{recursive:true,force:true}) }\nJS",
+    "note": "A standalone local supplemental run, not one of the 62 regression tests. Temporary proof copy only; no modification to the original pack."
+  }
+}
