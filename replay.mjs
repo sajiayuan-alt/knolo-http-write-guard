@@ -8,13 +8,17 @@ import {fileURLToPath} from 'node:url'
 import {createInterface} from 'node:readline'
 const here=dirname(fileURLToPath(import.meta.url))
 const home=mkdtempSync(join(tmpdir(),'knolo-http-guard-'))
-const proof=join(here,'proof')
+const pinnedProof=join(here,'proof')
+const proof=join(pinnedProof,'local-replay')
+const expectedPin={sha256:'8815c8a31f036aa23df06497de5b684d906e0cd63f440f0aff416c2aa95356b2',stateRoot:'sha256-c2f4c4f9fee730410c03b7c8310bf48ce51b8cb557023f719799d6e44c58da6c'}
 const hash=b=>createHash('sha256').update(b).digest('hex')
 const box=join(here,'node_modules/@knolo/box/bin/knolo-box.mjs')
 const cli=join(here,'node_modules/@knolo/cli/bin/knolo.mjs')
 const mcp=join(here,'node_modules/@knolo/mcp/bin/knolo-mcp.mjs')
 function run(command,args,env,success=true) {
  const r=spawnSync(process.execPath,[command,...args],{encoding:'utf8',env,cwd:home,timeout:30000})
+ assert.equal(r.error,undefined,'tool process did not execute successfully')
+ assert(Number.isInteger(r.status),'tool process did not return a normal exit code')
  if(success) assert.equal(r.status,0,[command,...args,r.stderr,r.stdout].join('\n'))
  else assert.notEqual(r.status,0,'tampered proof unexpectedly accepted')
  return r.stdout
@@ -22,7 +26,7 @@ function run(command,args,env,success=true) {
 function build(id) {
  const dir=join(home,id)
  mkdirSync(dir); mkdirSync(join(dir,'managed'))
- const env={...process.env,HOME:dir,XDG_CONFIG_HOME:join(dir,'xdg')}
+ const env={PATH:process.env.PATH??'',HOME:dir,XDG_CONFIG_HOME:join(dir,'xdg')}
  const config=join(dir,'box.json')
  run(box,['init','--config',config,'--skills',join(here,'skills'),'--managed-skills',join(dir,'managed'),'--agent','publisher'],env)
  run(box,['build','--config',config],env)
@@ -38,12 +42,17 @@ function build(id) {
 }
 let child
 try {
+ const stored=JSON.parse(readFileSync(join(pinnedProof,'pin.json'),'utf8'))
+ assert.deepEqual(stored,expectedPin,'stored submission pin changed')
+ assert.equal(hash(readFileSync(join(pinnedProof,'skills.v5'))),expectedPin.sha256,'stored submission image changed')
  const first=build('build1'), second=build('build2')
+ assert.equal(first.pin.sha256,expectedPin.sha256,'rebuilt image differs from submission')
+ assert.equal(first.pin.stateRoot,expectedPin.stateRoot,'rebuilt stateRoot differs from submission')
  assert.deepEqual(readFileSync(first.image),readFileSync(second.image))
  assert.equal(first.pin.stateRoot,second.pin.stateRoot)
  const recv=join(home,'receiver'), audit=join(recv,'audit')
  mkdirSync(recv); mkdirSync(audit)
- const env={...process.env,HOME:recv,XDG_CONFIG_HOME:join(recv,'xdg')}
+ const env={PATH:process.env.PATH??'',HOME:recv,XDG_CONFIG_HOME:join(recv,'xdg')}
  const config=join(recv,'mount.json')
  const image=join(recv,'skills.v5'), policy=join(recv,'policy.json')
  copyFileSync(first.image,image);copyFileSync(first.policy,policy)
@@ -75,6 +84,7 @@ try {
  for(const name of ['knolo_search','knolo_get','knolo_verify','knolo_status']) assert(tools.result.tools.some(t=>t.name===name))
  mkdirSync(proof,{recursive:true})
  // Save only explicitly public data, redacted receipts, and image pins.
+ // Fresh runs use a separate local directory; original proof stays untouched.
  copyFileSync(image,join(proof,'skills.v5'))
  copyFileSync(policy,join(proof,'policy.json'))
  writeFileSync(join(proof,'pin.json'),JSON.stringify({sha256:first.pin.sha256,stateRoot:first.pin.stateRoot},null,2)+'\n')
@@ -103,7 +113,14 @@ try {
   const v=JSON.parse(verify),c=JSON.parse(cite)
   assert.equal(v.ok,true)
   assert.equal(v.decision,'allow')
+  assert.equal(v.redactedCaller,true)
+  assert.equal(v.integrity,'record-and-replay')
+  assert.equal(v.byteSha256,expectedPin.sha256)
+  assert.equal(v.stateRoot,expectedPin.stateRoot)
   assert.equal(c.version,'knolo-verified-answer-v1')
+  assert.equal(c.pack.byteSha256,expectedPin.sha256)
+  assert.equal(c.pack.stateRoot,expectedPin.stateRoot)
+  assert.equal(c.bundleSha256,'sha256-'+hash(readFileSync(bundle)))
   copyFileSync(bundle,join(proof,label+'.receipt.json'))
   writeFileSync(join(proof,label+'.verify.json'),verify)
   writeFileSync(join(proof,label+'.cite.json'),cite)

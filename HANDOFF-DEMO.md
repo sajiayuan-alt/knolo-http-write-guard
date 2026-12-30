@@ -71,10 +71,12 @@ node node_modules/@knolo/cli/bin/knolo.mjs receipt cite proof/sdk-handoff/handof
 ```
 
 `npm run handoff` replays the whole scenario; receipt IDs, local ports,
-timestamps, and ephemeral cryptographic material differ each run. The HMAC
+timestamps, and ephemeral cryptographic material differ each run. Fresh
+evidence is written separately under ignored `proof/local-sdk-handoff/`, never
+overwriting the submission evidence. The HMAC
 key and sealed records are not stored or shared. The script's assertions
 enforce the expected results. Other source procedures are covered by
-`npm run demo`; the 62 regression cases are covered by `npm test`.
+`npm run demo`; the current private revision has 82 regression cases covered by `npm test`.
 The official client reference is
 https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/get-started/first-client.md.
 
@@ -88,7 +90,10 @@ must be held by the trusted host and observer. HMAC proves envelope integrity
 relative to that key, not that the remote service is truthful. The local observer
 itself decides whether the fixture response confirms the exact operation. The
 consume set is synchronous in one process only; it is not durable, distributed,
-or fault-tolerant. A malicious host, lost local state, compromised key, malicious
+or fault-tolerant. Inputs are detached and validated before the fixture
+verifies and consumes the same signed envelope snapshot. A consumed nonce
+remains consumed even if later knowledge verification fails. A trusted host
+must reconcile again rather than retry a mutation blindly. A malicious host, lost local state, compromised key, malicious
 server, or distributed duplicate is outside the demonstrated protection.
 A production integration requires real identity mapping, trusted source
 attestation, durable transactional consume semantics, documented provider

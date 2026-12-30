@@ -51,7 +51,7 @@ function child(mode,target,expectedCode=0){
    const timeout=setTimeout(()=>{c.kill();reject(Error('child timeout'))},35000)
    c.stdout.on('data',b=>chunks.push(b));c.stderr.on('data',b=>errors.push(b))
    c.on('error',e=>{clearTimeout(timeout);reject(e)})
-   c.on('exit',(code)=>{clearTimeout(timeout);try{
+   c.on('close',(code)=>{clearTimeout(timeout);try{
     assert.equal(code,expectedCode,Buffer.concat(errors).toString())
     const out=Buffer.concat(chunks).toString().trim()
     resolve({pid:c.pid,exit:code,result:out?JSON.parse(out):null})

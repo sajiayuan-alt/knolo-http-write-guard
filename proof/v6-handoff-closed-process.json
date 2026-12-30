@@ -1,0 +1,53 @@
+{
+  "schema": "synthetic-process-recovery-v1",
+  "naive": {
+    "separateProcesses": true,
+    "firstProcessEndedAfterLostResponse": true,
+    "writeRequests": 2,
+    "committedTickets": 2
+  },
+  "verified": {
+    "separateProcesses": true,
+    "firstProcessEndedAfterLostResponse": true,
+    "recovery": {
+      "readStatus": 200,
+      "decision": "DONE",
+      "reason": "authoritative matching confirmation",
+      "knowledgeVerified": true,
+      "executionAuthorized": false,
+      "remoteOutcomeVerified": false
+    },
+    "changedPayload": {
+      "readStatus": 200,
+      "decision": "HOLD",
+      "reason": "conflicting evidence",
+      "knowledgeVerified": true,
+      "executionAuthorized": false,
+      "remoteOutcomeVerified": false
+    },
+    "writeRequests": 1,
+    "committedTickets": 1
+  },
+  "delayed": {
+    "firstReadBeforeCommit": {
+      "readStatus": 404,
+      "decision": "HOLD",
+      "reason": "outside supported retry cases",
+      "knowledgeVerified": true,
+      "executionAuthorized": false,
+      "remoteOutcomeVerified": false
+    },
+    "secondReadAfterCommit": {
+      "readStatus": 200,
+      "decision": "DONE",
+      "reason": "authoritative matching confirmation",
+      "knowledgeVerified": true,
+      "executionAuthorized": false,
+      "remoteOutcomeVerified": false
+    },
+    "committedTickets": 1,
+    "writeRequests": 1,
+    "distinctRecoveryProcesses": true
+  },
+  "limits": "Actual separate child processes and loopback HTTP. Fixture survives child exit; not durable server crash recovery, not distributed exactly-once. Trusted fixture knows the operation and is not production authentication. No execution authorization."
+}

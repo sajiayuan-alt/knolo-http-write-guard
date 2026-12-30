@@ -36,7 +36,8 @@ resolves the actual synthetic ticket without creating a second one.
 The evidence and receipts are saved under
 [`proof/sdk-handoff/`](proof/sdk-handoff/), including
 [`comparison.json`](proof/sdk-handoff/comparison.json). The command retraces the
-scenario and updates those files locally.
+scenario and records fresh results separately under `proof/local-sdk-handoff/`,
+leaving the submitted evidence intact.
 
 **Scope:** This is an intentionally unsafe blind-repeat baseline, not a benchmark
 against a protected SDK such as Stripe. The service, agents and authority are
@@ -62,20 +63,26 @@ not the truth of an external operation.
   and proxies without invoking getters or traps; `describe` and the public
   `digest` text helper reject object body/key values before crypto. A verified
   rule still does not authenticate
-  business evidence or authorize execution.
+  business evidence or authorize execution. The local fixture authority uses
+  one validated, detached data snapshot for both HMAC verification and
+  consumption; no external envelope fields are re-read after authentication.
 
 [See V6 evidence, limits and reproduction details](V6-REVIEW.md).
-Existing image and pin are unchanged. The added Actions matrix is a candidate
-workflow; local tests are reported separately from actual CI.
+Existing image and pin are unchanged. The earlier V6 commit passed its
+Node 20/22/24 GitHub Actions matrix; this later private revision has been
+run locally on Node 24 only. See [FULL-REVIEW.md](FULL-REVIEW.md) for the
+review boundaries.
 
 ## More ways to use and verify the pack
 
-- `npm test` — 77 tests, including a 96-case cross-product and independent finite model, wire-level
+- `npm test` — 82 tests, including a 96-case cross-product and independent finite model, wire-level
   lost-response/conditional races, evidence-binding failures, and receipt
   substitution and tamper checks.
 - `npm run demo` — rebuild twice, reproduce the same pinned V5 bytes, verify
   all four rule procedures through actual MCP, export and replay redacted
-  receipts, and reject altered image/pin. Uses public-only skills.
+  receipts, and reject altered image/pin. Uses public-only skills, checks the
+  rebuilt pin against the originally submitted pin, and records fresh output
+  under ignored `proof/local-replay/` without overwriting submitted evidence.
 - `npm run guard -- fixtures/lost-response.json` — a read-only decision with
   topic-bound rule citations. It uses the supplied snapshot and does not
   authorize execution. A real host must refresh authority and deadlines.
@@ -164,4 +171,4 @@ private data. Submission and Apache-2.0 contribution authorization belong to the
 
 Open [review.html](review.html) for a static, no-install summary of the actual saved V5 loopback comparison, all six verified receipt records and rejection controls. It does not run tests or make new verification claims; the commands above reproduce the evidence.
 
-Additional local check: [missing required rule receipt, HOLD](proof/supplemental-partial-evidence.json). This includes the exact reproduction command using a temporary proof copy; it does not modify the original V5 or increase the 62-test count.
+Additional local check: [missing required rule receipt, HOLD](proof/supplemental-partial-evidence.json). This includes the exact reproduction command using a temporary proof copy; it was recorded separately from the original V5 62-test run.

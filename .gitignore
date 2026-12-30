@@ -4,3 +4,6 @@ node_modules/
 *.log
 .knolo/
 .DS_Store
+
+proof/local-replay/
+proof/local-sdk-handoff/

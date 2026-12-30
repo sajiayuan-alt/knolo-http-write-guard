@@ -54,7 +54,10 @@ npm run handoff
 ```
 
 Existing skill image, pin, receipt fixtures, guard policy and source-rule corpus
-are byte-identical. No public repo/contest updates have been made by the
-candidate. The reviewed candidate ran 77/77 tests on Node 24.24.0 / npm 11.21.3, including the two additional nested descriptor and primitive-text compatibility tests. See proof/v6-oracle.txt (the oracle and mutant lines extracted from the final full regression) and proof/v6-process-recovery.json for local
+are byte-identical. The earlier V6 branch exists publicly; this later private
+review revision is not yet published and no competition update was sent.
+The 77-test earlier revision passed the Node 20/22/24 CI matrix. The later
+private revision ran 82/82 tests on Node 24.24.0 / npm 11.21.3, including the
+additional local handoff regression cases. See FULL-REVIEW.md for scope. See proof/v6-oracle.txt (the oracle and mutant lines extracted from the final full regression) and proof/v6-process-recovery.json for local
 reproduction results. The snapshot supports JSON-like records; arrays,
 accessors and custom runtime objects are not supported by the adapter.

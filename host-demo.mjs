@@ -24,7 +24,7 @@ const cli=join(here,'node_modules/@knolo/cli/bin/knolo.mjs')
 const serverBin=join(here,'node_modules/@knolo/mcp/bin/knolo-mcp.mjs')
 function run(args){const r=spawnSync(process.execPath,[cli,...args],{env,encoding:'utf8',timeout:30000});assert.equal(r.status,0,r.stderr);return r.stdout}
 const retrieved=[]
-const sdkProof=join(source,'sdk-handoff');mkdirSync(sdkProof,{recursive:true})
+const sdkProof=join(source,'local-sdk-handoff');mkdirSync(sdkProof,{recursive:true})
 async function retrieve(agent,queries){
  const dir=join(tmp,agent);mkdirSync(dir);const audit=join(dir,'audit');mkdirSync(audit)
  const config=join(dir,'mount.json')
