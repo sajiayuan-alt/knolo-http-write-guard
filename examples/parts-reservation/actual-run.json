@@ -1,0 +1,196 @@
+{
+  "schema": "synthetic-parts-reservation-demo-v1",
+  "fixture": "3 fictional door modules, 2 passed inspection, 1 quarantined; reservation is not shipment, sale, payment or physical inventory removal",
+  "blind": {
+    "lostResponse": true,
+    "initial": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 2,
+      "reserved": 0
+    },
+    "afterLost": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 1,
+      "reserved": 1
+    },
+    "afterRecovery": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 0,
+      "reserved": 2
+    },
+    "final": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 0,
+      "reserved": 2
+    },
+    "counts": {
+      "orderA": 2,
+      "orderB": 0
+    },
+    "postRequests": 3,
+    "legitimateOrderBStatus": 409,
+    "evidence": [],
+    "ledger": [
+      {
+        "opId": "reservation-DEMO-101-1",
+        "ticket": "SAMPLE-A",
+        "order": "DEMO-101"
+      },
+      {
+        "opId": "reservation-DEMO-101-1",
+        "ticket": "SAMPLE-B",
+        "order": "DEMO-101"
+      }
+    ]
+  },
+  "verified": {
+    "lostResponse": true,
+    "initial": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 2,
+      "reserved": 0
+    },
+    "afterLost": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 1,
+      "reserved": 1
+    },
+    "afterRecovery": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 1,
+      "reserved": 1
+    },
+    "final": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 0,
+      "reserved": 2
+    },
+    "counts": {
+      "orderA": 1,
+      "orderB": 1
+    },
+    "postRequests": 2,
+    "legitimateOrderBStatus": 201,
+    "evidence": [
+      {
+        "readStatus": 200,
+        "decision": "DONE",
+        "rules": [
+          {
+            "rule": "ambiguity",
+            "receiptId": "qr_e6250c22586b4533a4f4be3b"
+          },
+          {
+            "rule": "handoff",
+            "receiptId": "qr_2def1c9eb4fb4e32890c623b"
+          }
+        ],
+        "knowledgeVerified": true,
+        "executionAuthorized": false,
+        "remoteOutcomeVerified": false
+      }
+    ],
+    "ledger": [
+      {
+        "opId": "reservation-DEMO-101-1",
+        "ticket": "SAMPLE-A",
+        "order": "DEMO-101"
+      },
+      {
+        "opId": "reservation-DEMO-102-1",
+        "ticket": "SAMPLE-B",
+        "order": "DEMO-102"
+      }
+    ]
+  },
+  "delayed": {
+    "lostResponse": true,
+    "initial": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 2,
+      "reserved": 0
+    },
+    "afterLost": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 2,
+      "reserved": 0
+    },
+    "afterRecovery": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 1,
+      "reserved": 1
+    },
+    "final": {
+      "physical": 3,
+      "quarantine": 1,
+      "available": 0,
+      "reserved": 2
+    },
+    "counts": {
+      "orderA": 1,
+      "orderB": 1
+    },
+    "postRequests": 2,
+    "legitimateOrderBStatus": 201,
+    "evidence": [
+      {
+        "readStatus": 404,
+        "decision": "HOLD",
+        "rules": [
+          {
+            "rule": "ambiguity",
+            "receiptId": "qr_e6250c22586b4533a4f4be3b"
+          },
+          {
+            "rule": "handoff",
+            "receiptId": "qr_2def1c9eb4fb4e32890c623b"
+          }
+        ],
+        "knowledgeVerified": true,
+        "executionAuthorized": false,
+        "remoteOutcomeVerified": false
+      },
+      {
+        "readStatus": 200,
+        "decision": "DONE",
+        "rules": [
+          {
+            "rule": "ambiguity",
+            "receiptId": "qr_e6250c22586b4533a4f4be3b"
+          },
+          {
+            "rule": "handoff",
+            "receiptId": "qr_2def1c9eb4fb4e32890c623b"
+          }
+        ],
+        "knowledgeVerified": true,
+        "executionAuthorized": false,
+        "remoteOutcomeVerified": false
+      }
+    ],
+    "ledger": [
+      {
+        "opId": "reservation-DEMO-101-1",
+        "ticket": "SAMPLE-A",
+        "order": "DEMO-101"
+      },
+      {
+        "opId": "reservation-DEMO-102-1",
+        "ticket": "SAMPLE-B",
+        "order": "DEMO-102"
+      }
+    ]
+  },
+  "limits": "Real local HTTP with trusted in-process mock observer and synthetic inventory. Receipt proves pinned rule retrieval only; no remote outcome authentication, mutation authorization, distributed transaction, production deployment or actual stock management."
+}
